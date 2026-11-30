@@ -27,7 +27,7 @@ TypeScript/Node monorepo: @outcomelog/core (pure logic), CLI, Vite/React local w
 VS Code extension shell in packages/vscode-extension imports @outcomelog/core and shells to the CLI; core has no VS Code imports, so the same core can power CLI, web UI and extension
 
 ## Steps
-- [ ] 1. npm init -y and add TypeScript, Vitest, tsx; npm test
+- [x] 1. npm init -y and add TypeScript, Vitest, tsx; npm test
 - [ ] 2. create packages/core with Task, Evidence, WeeklyReport types; npm test
 - [ ] 3. implement git adapter that reads commits and links by task id; npm test
 - [ ] 4. implement test adapter that runs tests and stores pass/fail summary; npm test
