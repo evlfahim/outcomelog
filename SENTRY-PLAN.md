@@ -38,4 +38,4 @@ VS Code extension shell in packages/vscode-extension imports @outcomelog/core an
 - [x] 9. add VS Code extension shell importing core; npm run compile
 - [x] 10. add export command for weekly Markdown/HTML; npm run report -- --week current
 - [x] 11. add demo fixtures and seed script; npm run demo
-- [ ] 12. write README with run commands and plugin-wrapping path
+- [x] 12. write README with run commands and plugin-wrapping path
