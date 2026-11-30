@@ -1,1 +1,2 @@
 - 2026-11-30 08:54 Step 1 done: Initialized outcomelog package (type: module, MIT), installed typescript/vitest/tsx/@types/node, added tsconfig.json and npm scripts (test=vitest run, typecheck). npm test passes with a smoke test.
+- 2026-11-30 08:55 Step 2 done: Created packages/core (@outcomelog/core) with Task, Evidence (commit/test/screenshot/artifact), TaskEvidence and WeeklyReport types, plus ISO-week helpers (isoWeekOf, weekStartEnd, isTaskInWeek). Tests pass (6/6) and typecheck is clean.
