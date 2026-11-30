@@ -32,7 +32,7 @@ VS Code extension shell in packages/vscode-extension imports @outcomelog/core an
 - [x] 3. implement git adapter that reads commits and links by task id; npm test
 - [x] 4. implement test adapter that runs tests and stores pass/fail summary; npm test
 - [x] 5. implement local asset store for screenshots and manifest; npm test
-- [ ] 6. implement weekly narrative builder for ISO weeks; npm test
+- [x] 6. implement weekly narrative builder for ISO weeks; npm test
 - [ ] 7. add CLI commands add, link, evidence, report; npm test
 - [ ] 8. add local web UI that reads core and renders the week; npm run build
 - [ ] 9. add VS Code extension shell importing core; npm run compile

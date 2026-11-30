@@ -3,3 +3,4 @@ export * from './isoWeek';
 export * from './git';
 export * from './test';
 export * from './assets';
+export * from './narrative';
