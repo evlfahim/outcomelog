@@ -1,0 +1,41 @@
+# OutcomeLog
+
+> A local-first outcome log that proves what changed by linking tasks to commits, tests and screenshots, then exports a readable weekly narrative.
+
+Task: OutcomeLog: local-first outcome log that links tasks to commits, tests and screenshots and exports a weekly narrative; better than time trackers by showing proof of what changed and later a VS Code plugin #productivity #vscode #web _(idea from Jarvis)_
+
+## Why it is better than what exists
+- time trackers that log hours but not proof
+- issue trackers that store tasks without evidence
+- screenshot tools that lack task and commit context
+- raw git history that is not a weekly story
+
+## Features
+- task inbox with status and due dates
+- automatic git commit linking by task id in branch/commit messages
+- test evidence capture with pass/fail summary and duration
+- screenshot and artifact attachments stored locally
+- ISO-week grouping with proof-of-work timeline
+- weekly narrative export to Markdown and HTML
+- local-only storage with no paid services
+- VS Code plugin path with core logic kept UI-independent
+
+## Stack
+TypeScript/Node monorepo: @outcomelog/core (pure logic), CLI, Vite/React local web UI, SQLite/JSON local storage, Vitest
+
+## Becoming a plugin
+VS Code extension shell in packages/vscode-extension imports @outcomelog/core and shells to the CLI; core has no VS Code imports, so the same core can power CLI, web UI and extension
+
+## Steps
+- [ ] 1. npm init -y and add TypeScript, Vitest, tsx; npm test
+- [ ] 2. create packages/core with Task, Evidence, WeeklyReport types; npm test
+- [ ] 3. implement git adapter that reads commits and links by task id; npm test
+- [ ] 4. implement test adapter that runs tests and stores pass/fail summary; npm test
+- [ ] 5. implement local asset store for screenshots and manifest; npm test
+- [ ] 6. implement weekly narrative builder for ISO weeks; npm test
+- [ ] 7. add CLI commands add, link, evidence, report; npm test
+- [ ] 8. add local web UI that reads core and renders the week; npm run build
+- [ ] 9. add VS Code extension shell importing core; npm run compile
+- [ ] 10. add export command for weekly Markdown/HTML; npm run report -- --week current
+- [ ] 11. add demo fixtures and seed script; npm run demo
+- [ ] 12. write README with run commands and plugin-wrapping path
