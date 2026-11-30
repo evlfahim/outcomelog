@@ -12,7 +12,8 @@
     "build": "npm run build -w @outcomelog/web",
     "web": "tsx packages/web/server.ts",
     "dev": "npm run dev -w @outcomelog/web",
-    "compile": "npm run compile -w @outcomelog/vscode-extension"
+    "compile": "npm run compile -w @outcomelog/vscode-extension",
+    "demo": "tsx scripts/seed-demo.ts"
   },
   "keywords": [],
   "author": "",
