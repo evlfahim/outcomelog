@@ -1,0 +1,31 @@
+{
+  "name": "@outcomelog/vscode-extension",
+  "displayName": "OutcomeLog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first outcome log: link tasks to commits, tests and screenshots, export a weekly narrative.",
+  "type": "commonjs",
+  "main": "./out/extension.js",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:outcomelog.showWeeklyReport", "onCommand:outcomelog.addTask", "onCommand:outcomelog.linkCommits"],
+  "contributes": {
+    "commands": [
+      { "command": "outcomelog.showWeeklyReport", "title": "OutcomeLog: Show Weekly Report" },
+      { "command": "outcomelog.addTask", "title": "OutcomeLog: Add Task" },
+      { "command": "outcomelog.linkCommits", "title": "OutcomeLog: Link Commits to Tasks" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@outcomelog/core": "*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

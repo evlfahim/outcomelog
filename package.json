@@ -11,7 +11,8 @@
     "report": "tsx packages/cli/src/cli.ts report",
     "build": "npm run build -w @outcomelog/web",
     "web": "tsx packages/web/server.ts",
-    "dev": "npm run dev -w @outcomelog/web"
+    "dev": "npm run dev -w @outcomelog/web",
+    "compile": "npm run compile -w @outcomelog/vscode-extension"
   },
   "keywords": [],
   "author": "",
