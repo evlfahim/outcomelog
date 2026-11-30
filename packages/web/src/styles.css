@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0f1115; color: #e6e8ec; }
+.app { max-width: 960px; margin: 0 auto; padding: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 1.5rem; margin: 0; }
+.week-picker { display: flex; gap: 8px; align-items: center; }
+.week-picker input { background: #1a1d24; border: 1px solid #2a2e38; color: inherit; padding: 6px 8px; border-radius: 6px; }
+button { background: #2b6cb0; color: #fff; border: 0; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+.hero { background: #161922; border: 1px solid #232733; border-radius: 12px; padding: 20px; margin: 20px 0; }
+.hero h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.range { color: #9aa0ad; margin-bottom: 16px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.stat { background: #1d212b; border-radius: 8px; padding: 12px; text-align: center; }
+.stat-value { font-size: 1.6rem; font-weight: 700; }
+.stat-label { font-size: 0.75rem; color: #9aa0ad; text-transform: uppercase; letter-spacing: 0.05em; }
+.task { background: #161922; border: 1px solid #232733; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.task-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.task-head h3 { margin: 0; font-size: 1.05rem; flex: 1; }
+.task-id { font-family: ui-monospace, monospace; color: #7dd3fc; font-size: 0.85rem; }
+.badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+.status-todo { background: #2a2e38; color: #cbd2dc; }
+.status-in_progress { background: #3b2f12; color: #fbbf24; }
+.status-done { background: #123a22; color: #4ade80; }
+.status-blocked { background: #3a1515; color: #f87171; }
+.evidence { list-style: none; padding: 0; margin: 12px 0 0; }
+.evidence li { padding: 6px 0; border-top: 1px solid #232733; font-size: 0.9rem; }
+.tag { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; background: #232733; padding: 2px 6px; border-radius: 4px; color: #9aa0ad; }
+.shot { max-height: 160px; border-radius: 6px; margin-right: 8px; }
+.muted { color: #9aa0ad; }
+.error { background: #3a1515; color: #fca5a5; padding: 10px; border-radius: 8px; margin: 12px 0; }
+code { background: #1d212b; padding: 1px 5px; border-radius: 4px; }

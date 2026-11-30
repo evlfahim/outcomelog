@@ -34,7 +34,7 @@ VS Code extension shell in packages/vscode-extension imports @outcomelog/core an
 - [x] 5. implement local asset store for screenshots and manifest; npm test
 - [x] 6. implement weekly narrative builder for ISO weeks; npm test
 - [x] 7. add CLI commands add, link, evidence, report; npm test
-- [ ] 8. add local web UI that reads core and renders the week; npm run build
+- [x] 8. add local web UI that reads core and renders the week; npm run build
 - [ ] 9. add VS Code extension shell importing core; npm run compile
 - [ ] 10. add export command for weekly Markdown/HTML; npm run report -- --week current
 - [ ] 11. add demo fixtures and seed script; npm run demo
