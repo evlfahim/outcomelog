@@ -7,7 +7,14 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ],
+    "jsx": "react-jsx"
   },
-  "include": ["packages", "tests", "*.config.ts"]
+  "include": [
+    "packages",
+    "tests",
+    "*.config.ts"
+  ]
 }
