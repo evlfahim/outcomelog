@@ -48,6 +48,8 @@ npm run cli -- export 2026-W52 --format markdown --out weekly.md
 npm run cli -- export current --format html --out weekly.html
 ```
 
+Relative paths passed to `--repo` (and the test runner's cwd) are resolved against the directory you ran the command from (`INIT_CWD` under npm, otherwise `process.cwd()`), not the npm package root. When a report shows 0 tasks, the CLI prints a hint to seed the demo or add a task.
+
 Storage lives in the data directory, resolved in this order:
 
 1. `OUTCOMELOG_HOME` env var (if set)

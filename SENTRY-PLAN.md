@@ -42,4 +42,4 @@ VS Code extension shell in packages/vscode-extension imports @outcomelog/core an
 - [x] 13. Fix root tsconfig jsx setting so npm run typecheck passes
 - [x] 14. Make web server return 404 for missing assets, 400 for invalid week, and a clean EADDRINUSE message
 - [x] 15. Align web/CLI default data source with demo (e.g. default to demo/.outcomelog or document OUTCOMELOG_HOME in README)
-- [ ] 16. Resolve --repo relative path against the caller's cwd (or document npm --prefix cwd behavior) and print a hint when report shows 0 tasks
+- [x] 16. Resolve --repo relative path against the caller's cwd (or document npm --prefix cwd behavior) and print a hint when report shows 0 tasks

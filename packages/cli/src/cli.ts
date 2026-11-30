@@ -58,7 +58,9 @@ async function cmdLink(positional: string[], flags: Record<string, string | true
   const store = new TaskStore(TASKS);
   const task = await store.get(id);
   if (!task) throw new Error(`Task ${id} not found`);
-  const repo = (flags.repo as string) ?? process.cwd();
+  // Resolve relative --repo against the caller's cwd (npm sets INIT_CWD), not the npm package root.
+  const callerCwd = process.env.INIT_CWD ?? process.cwd();
+  const repo = (flags.repo as string) ? path.resolve(callerCwd, flags.repo as string) : callerCwd;
   const git = new GitAdapter({ repoPath: repo });
   const evidence = await git.linkTasks([task], { since: flags.since as string, until: flags.until as string });
   const evStore = new EvidenceStore(EVIDENCE);
@@ -89,7 +91,7 @@ async function cmdEvidence(positional: string[], flags: Record<string, string | 
   if (kind === 'test') {
     const cmd = (flags.cmd as string) ?? 'npm';
     const args = (flags.args as string) ? (flags.args as string).split(' ') : ['test'];
-    const adapter = new TestAdapter({ cwd: process.cwd() });
+    const adapter = new TestAdapter({ cwd: process.env.INIT_CWD ?? process.cwd() });
     const ev = await adapter.run(cmd, args);
     await evStore.add(task.id, ev);
     console.log(`Test evidence for ${task.id}: ${ev.passed} passed, ${ev.failed} failed, ${ev.skipped} skipped (${ev.durationMs}ms)`);
@@ -143,6 +145,9 @@ async function cmdExport(positional: string[], flags: Record<string, string | tr
     throw new Error('Usage: export [week] --format markdown|html [--out file]');
   }
   const { report } = await buildReport(weekArg);
+  if (report.summary.totalTasks === 0) {
+    console.error('Hint: no tasks in this week. Run `npm run demo` to seed demo data, or `npm run cli -- add "<title>"` to add one.');
+  }
   const isHtml = format === 'html';
   const content = isHtml ? renderHtml(report) : renderNarrative(report);
   const out = flags.out as string | undefined;
@@ -161,6 +166,9 @@ async function cmdExport(positional: string[], flags: Record<string, string | tr
 async function cmdReport(positional: string[], flags: Record<string, string | true>) {
   const weekArg = (flags.week as string) ?? positional[0] ?? 'current';
   const { report } = await buildReport(weekArg);
+  if (report.summary.totalTasks === 0) {
+    console.error('Hint: no tasks in this week. Run `npm run demo` to seed demo data, or `npm run cli -- add "<title>"` to add one.');
+  }
   const md = renderNarrative(report);
   const out = flags.out as string | undefined;
   if (out) {
