@@ -1,0 +1,1 @@
+- 2026-11-30 08:54 Step 1 done: Initialized outcomelog package (type: module, MIT), installed typescript/vitest/tsx/@types/node, added tsconfig.json and npm scripts (test=vitest run, typecheck). npm test passes with a smoke test.
