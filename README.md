@@ -12,7 +12,7 @@ TypeScript/Node monorepo (npm workspaces):
 - `packages/cli` — `@outcomelog/cli`: CLI (`add`, `link`, `evidence`, `report`, `export`, `list`).
 - `packages/web` — `@outcomelog/web`: Vite/React local web UI + tsx node server.
 - `packages/vscode-extension` — VS Code extension shell importing `@outcomelog/core`.
-- Storage: JSON files under `.outcomelog/` (override with `OUTCOMELOG_HOME`). No paid services, no network.
+- Storage: JSON files under the data directory (see below). No paid services, no network.
 
 ## Setup
 
@@ -48,7 +48,14 @@ npm run cli -- export 2026-W52 --format markdown --out weekly.md
 npm run cli -- export current --format html --out weekly.html
 ```
 
-Storage lives in `./.outcomelog` by default; set `OUTCOMELOG_HOME` to use a different directory.
+Storage lives in the data directory, resolved in this order:
+
+1. `OUTCOMELOG_HOME` env var (if set)
+2. `./.outcomelog` (if it exists)
+3. `demo/.outcomelog` (if it exists — the seeded demo data)
+4. `./.outcomelog` (created on first write)
+
+So after `npm run demo`, `npm run web`, `npm run report` and `npm run cli -- ...` all read the demo data automatically. Set `OUTCOMELOG_HOME` to point at a different directory (e.g. a real project's `.outcomelog`).
 
 ## Web UI
 

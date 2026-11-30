@@ -6,3 +6,4 @@ export * from './assets';
 export * from './narrative';
 export * from './store';
 export * from './evidenceStore';
+export * from './home';

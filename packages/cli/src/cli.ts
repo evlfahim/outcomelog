@@ -3,12 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   TaskStore, EvidenceStore, AssetStore, GitAdapter, TestAdapter,
-  buildWeeklyReport, renderNarrative, renderHtml, currentWeek, isoWeekOf,
+  buildWeeklyReport, renderNarrative, renderHtml, currentWeek, isoWeekOf, resolveHome,
   type Task, type Evidence,
 } from '@outcomelog/core';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = process.env.OUTCOMELOG_HOME ?? path.resolve(process.cwd(), '.outcomelog');
+const ROOT = await resolveHome();
 const TASKS = path.join(ROOT, 'tasks.json');
 const EVIDENCE = path.join(ROOT, 'evidence.json');
 const ASSETS = path.join(ROOT, 'assets');
