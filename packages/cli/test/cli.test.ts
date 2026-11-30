@@ -50,3 +50,18 @@ describe('CLI', () => {
     expect(stdout).toContain('Weekly task');
   });
 });
+
+describe('export', () => {
+  it('exports markdown and html', async () => {
+    await run(['add', 'Export task']);
+    const md = await run(['export', '--format', 'markdown', '--out', path.join(home, 'r.md')]);
+    expect(md.stdout).toContain('Exported Markdown');
+    const mdContent = await fs.readFile(path.join(home, 'r.md'), 'utf8');
+    expect(mdContent).toContain('# Weekly Outcome');
+    const html = await run(['export', '--format', 'html', '--out', path.join(home, 'r.html')]);
+    expect(html.stdout).toContain('Exported HTML');
+    const htmlContent = await fs.readFile(path.join(home, 'r.html'), 'utf8');
+    expect(htmlContent).toContain('<!doctype html>');
+    expect(htmlContent).toContain('Export task');
+  });
+});

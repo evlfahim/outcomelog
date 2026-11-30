@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   TaskStore, EvidenceStore, AssetStore, GitAdapter, TestAdapter,
-  buildWeeklyReport, renderNarrative, currentWeek, isoWeekOf,
+  buildWeeklyReport, renderNarrative, renderHtml, currentWeek, isoWeekOf,
   type Task, type Evidence,
 } from '@outcomelog/core';
 
@@ -110,8 +110,8 @@ async function cmdEvidence(positional: string[], flags: Record<string, string | 
   }
 }
 
-async function cmdReport(positional: string[], flags: Record<string, string | true>) {
-  const weekArg = (flags.week as string) ?? positional[0] ?? 'current';
+
+async function buildReport(weekArg: string | true | undefined) {
   const { isoYear, isoWeek } = parseWeek(weekArg);
   const store = new TaskStore(TASKS);
   const evStore = new EvidenceStore(EVIDENCE);
@@ -124,7 +124,6 @@ async function cmdReport(positional: string[], flags: Record<string, string | tr
   }
   const assetEntries = await new AssetStore(ASSETS).list();
   for (const a of assetEntries) {
-    // asset manifest is the source of truth for screenshots/artifacts; avoid double-counting
     const existing = byTask.get(a.taskId) ?? [];
     const dup = existing.some(e => e.kind === a.evidence.kind && (e as any).path === (a.evidence as any).path);
     if (!dup) {
@@ -134,6 +133,34 @@ async function cmdReport(positional: string[], flags: Record<string, string | tr
   }
   const evidence = [...byTask.entries()].map(([taskId, evs]) => ({ taskId, evidence: evs }));
   const report = buildWeeklyReport(tasks, evidence, isoYear, isoWeek);
+  return { report, isoYear, isoWeek };
+}
+
+async function cmdExport(positional: string[], flags: Record<string, string | true>) {
+  const weekArg = (flags.week as string) ?? positional[0] ?? 'current';
+  const format = ((flags.format as string) ?? 'markdown').toLowerCase();
+  if (format !== 'markdown' && format !== 'md' && format !== 'html') {
+    throw new Error('Usage: export [week] --format markdown|html [--out file]');
+  }
+  const { report } = await buildReport(weekArg);
+  const isHtml = format === 'html';
+  const content = isHtml ? renderHtml(report) : renderNarrative(report);
+  const out = flags.out as string | undefined;
+  const { promises: fs } = await import('node:fs');
+  if (out) {
+    await fs.writeFile(out, content);
+    console.log(`Exported ${isHtml ? 'HTML' : 'Markdown'} report to ${out}`);
+  } else {
+    const weekLabel = `${report.isoYear}-W${String(report.isoWeek).padStart(2, '0')}`;
+    const outPath = `weekly-outcome-${weekLabel}.${isHtml ? 'html' : 'md'}`;
+    await fs.writeFile(outPath, content);
+    console.log(`Exported ${isHtml ? 'HTML' : 'Markdown'} report to ${outPath}`);
+  }
+}
+
+async function cmdReport(positional: string[], flags: Record<string, string | true>) {
+  const weekArg = (flags.week as string) ?? positional[0] ?? 'current';
+  const { report } = await buildReport(weekArg);
   const md = renderNarrative(report);
   const out = flags.out as string | undefined;
   if (out) {
@@ -153,13 +180,14 @@ async function main() {
     case 'link': return await cmdLink(positional, flags);
     case 'evidence': return await cmdEvidence(positional, flags);
     case 'report': return await cmdReport(positional, flags);
+    case 'export': return await cmdExport(positional, flags);
     case 'list': {
       const store = new TaskStore(TASKS);
       for (const t of await store.list()) console.log(`${t.id} [${t.status}] ${t.title}${t.dueDate ? ` (due ${t.dueDate})` : ''}`);
       return;
     }
     default:
-      console.error('Usage: outcomelog <add|link|evidence|report|list> ...');
+      console.error('Usage: outcomelog <add|link|evidence|report|export|list> ...');
       process.exit(cmd ? 1 : 0);
   }
 }

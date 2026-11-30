@@ -73,3 +73,47 @@ function describeEvidence(e: Evidence): string {
     case 'artifact': return `artifact: ${e.label} (${e.path})`;
   }
 }
+
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export function renderHtml(report: WeeklyReport): string {
+  const s = report.summary;
+  const weekLabel = `${report.isoYear}-W${String(report.isoWeek).padStart(2, '0')}`;
+  const taskBlocks = report.tasks.map((task) => {
+    const ev = report.evidence.find((e) => e.taskId === task.id);
+    const items = !ev || ev.evidence.length === 0
+      ? '<li class="muted">No evidence yet.</li>'
+      : ev.evidence.map((e) => `<li>${esc(describeEvidence(e))}</li>`).join('');
+    return `<section class="task"><h2>${esc(task.id)}: ${esc(task.title)} <span class="status status-${esc(task.status)}">${esc(task.status)}</span></h2><ul>${items}</ul></section>`;
+  }).join('\n');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Outcome — ${esc(weekLabel)}</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1a1a1a;background:#fafafa}
+h1{font-size:1.6rem}.muted{color:#888}.status{font-size:.7rem;padding:.15rem .5rem;border-radius:1rem;background:#eee;vertical-align:middle}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}.stat{background:#fff;border:1px solid #e5e5e5;border-radius:.5rem;padding:.75rem 1rem;min-width:110px}
+.stat b{display:block;font-size:1.4rem}.task{background:#fff;border:1px solid #e5e5e5;border-radius:.5rem;padding:1rem;margin:.75rem 0}
+.task h2{font-size:1rem;margin:0 0 .5rem}ul{margin:0;padding-left:1.25rem}
+</style>
+</head>
+<body>
+<h1>Weekly Outcome — ${esc(weekLabel)}</h1>
+<p class="muted">${esc(report.weekStart)} → ${esc(report.weekEnd)}</p>
+<div class="stats">
+<div class="stat"><b>${s.doneTasks}/${s.totalTasks}</b>tasks done</div>
+<div class="stat"><b>${s.commits}</b>commits</div>
+<div class="stat"><b>${s.testsPassed}</b>tests passed</div>
+<div class="stat"><b>${s.testsFailed}</b>tests failed</div>
+<div class="stat"><b>${s.screenshots}</b>screenshots</div>
+</div>
+${taskBlocks || '<p class="muted">No tasks this week.</p>'}
+</body>
+</html>
+`;
+}
