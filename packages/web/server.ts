@@ -25,7 +25,11 @@ async function loadWeek(weekArg: string | null) {
   let week = currentWeek();
   if (weekArg && weekArg !== 'current') {
     const m = weekArg.match(/^(\d{4})-W(\d{1,2})$/i);
-    if (m) week = { isoYear: parseInt(m[1], 10), isoWeek: parseInt(m[2], 10) };
+    if (!m) throw new HttpError(400, `Invalid week "${weekArg}". Expected format YYYY-Www (e.g. 2026-W48).`);
+    const isoYear = parseInt(m[1], 10);
+    const isoWeek = parseInt(m[2], 10);
+    if (isoWeek < 1 || isoWeek > 53) throw new HttpError(400, `Invalid week "${weekArg}": week must be 1-53.`);
+    week = { isoYear, isoWeek };
   }
   const store = new TaskStore(TASKS);
   const evStore = new EvidenceStore(EVIDENCE);
@@ -41,6 +45,10 @@ async function loadWeek(weekArg: string | null) {
   return { report, current: currentWeek(), allTasks: tasks };
 }
 
+class HttpError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', 'http://localhost');
@@ -54,7 +62,9 @@ const server = http.createServer(async (req, res) => {
       const rel = decodeURIComponent(url.pathname.slice('/assets/'.length));
       const file = path.join(ASSETS, rel);
       if (!file.startsWith(ASSETS)) { res.writeHead(403); res.end(); return; }
-      const data = await fs.readFile(file);
+      let data: Buffer;
+      try { data = await fs.readFile(file); }
+      catch { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); return; }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream' });
       res.end(data);
       return;
@@ -66,9 +76,18 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream' });
     res.end(data);
   } catch (err: any) {
-    res.writeHead(500, { 'Content-Type': 'text/plain' });
+    const status = err instanceof HttpError ? err.status : 500;
+    res.writeHead(status, { 'Content-Type': 'text/plain' });
     res.end(String(err?.message ?? err));
   }
+});
+
+server.on('error', (err: any) => {
+  if (err?.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} is already in use. Set PORT to a different port (e.g. PORT=4174 npm run web).`);
+    process.exit(1);
+  }
+  throw err;
 });
 
 server.listen(PORT, () => console.log(`OutcomeLog web on http://localhost:${PORT}`));
